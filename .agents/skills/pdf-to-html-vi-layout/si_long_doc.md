@@ -13,6 +13,7 @@ Agent chính đóng vai **điều phối (coordinator)** — giữ ngữ cảnh 
 - **Chạy lệnh PowerShell chuẩn Windows:** Mọi subagent tuân thủ quy tắc cứng **không gọi `python`/`python3`/`pip`**; mọi lệnh công cụ chạy nguyên văn các mẫu lệnh `tools\*.ps1` trong `SKILL.md` và tệp này, mỗi lệnh chạy riêng một lần (không nối `&&`, `;`, `|`).
 - **Luôn tạo subagent MỚI cho mỗi khúc:** Tuyệt đối **không tái sử dụng (do not reuse)** subagent đã chạy xong khúc trước cho khúc sau, để ngữ cảnh mỗi khúc luôn sạch như trang đầu.
 - **Báo cáo ngắn gọn 2–3 dòng:** Yêu cầu mỗi subagent chỉ trả về đường dẫn tệp đã ghi, khoảng trang, trạng thái OK/lỗi — **không** dán nội dung bản dịch hay HTML vào câu trả lời gửi về Agent chính.
+- **Cập nhật tiến độ ngắn gọn cho người dùng (1 dòng kèm bước tiếp theo, không dừng lượt):** Vì thao tác bên trong subagent bị ẩn trên màn hình chính, ở mỗi mốc chuyển pha/khúc (sau `PlanChunks`, sau mỗi khúc dịch `k/K`, sau `CheckChunks`, sau khi chốt Global CSS, sau khi xong các khúc layout và trước khi chạy đóng gói Bước 4), Agent chính xuất **1 dòng tiến độ ngắn bằng tiếng Việt ngay trong cùng lượt gọi công cụ/subagent tiếp theo** (vd: *"Hoàn tất dịch Khúc 1/4 (trang 1–13). Đang dịch Khúc 2/4 (trang 14–26)..."*; *"Đã chốt giao diện chung. Đang dựng bố cục song song Khúc 1–4..."*). **Tuyệt đối không** dừng lượt hay hỏi xác nhận sau dòng tiến độ — luôn gọi ngay bước kế tiếp trong cùng lượt đó.
 - **Dự phòng khi 1 khúc lỗi/timeout:** Chỉ chạy lại (hoặc chia đôi) đúng khúc đó, giữ nguyên các khúc đã xong.
 
 ---
