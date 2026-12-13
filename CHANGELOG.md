@@ -2,6 +2,10 @@
 
 Tất cả những thay đổi đáng chú ý của dự án **Luka-Loop** sẽ được ghi lại trong file này.
 
+## [1.1.86] - 2026-12-14
+### Added
+- **Cập nhật tiến độ trực tiếp theo từng mốc trong chế độ subagent cho tài liệu dài (`.agents/skills/pdf-to-html-vi-layout/si_long_doc.md`, `SKILL.md`):** port từ skill-luka-loop `1.0.28`. Ở chế độ dịch tài liệu `> 20` trang, Agent chính nay xuất 1 dòng tiến độ ngắn gọn bằng tiếng Việt ngay trong cùng lượt gọi công cụ/subagent tiếp theo ở mỗi mốc chuyển pha và chuyển khúc (sau `PlanChunks`, sau từng khúc dịch `k/K`, sau `CheckChunks`, sau khi chốt Global CSS, sau khi xong các khúc layout và trước khi đóng gói Bước 4) mà không dừng lượt chờ người dùng — giúp người dùng luôn theo dõi được tiến trình thay vì thấy màn hình im lặng giữa các subagent. Đồng bộ thông số `si_long_doc.md` trong `SKILL.md` (`~84 dòng / ~14 KB`).
+
 ## [1.1.85] - 2026-12-13
 ### Added
 - **Chế độ điều phối subagent cho tài liệu dài (`> 20` trang, tới `300` trang) ở chế độ giữ thiết kế (`.agents/skills/pdf-to-html-vi-layout/si_long_doc.md`, `SKILL.md`, `tools/src/chunk_ops.py`, `tools/src/extract_assets.py`, `tools/pdf_fallback_tools.ps1`, `tools/html_packager.ps1`, `.agents/adapters/*.md`):** port và thích ứng cho Windows từ skill-luka-loop `1.0.26` nhằm khắc phục hiện tượng suy giảm tuân thủ quy tắc dịch và dàn trang ở nửa sau của các PDF dài (từ trang 40 trở đi), không ảnh hưởng skill mặc định `pdf-to-html-vi` và giữ nguyên toàn bộ quy tắc cho phép sẵn trong `.claude/settings.json`.
