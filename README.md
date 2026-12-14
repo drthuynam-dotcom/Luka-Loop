@@ -3,7 +3,7 @@
 
 Công cụ AI Agent tự động dịch tài liệu PDF từ tiếng Anh sang tiếng Việt. Không yêu cầu cài thêm bất cứ phần mềm (ngoài công cụ này và phần mềm desktop Agent mà bạn hay dùng) hỗ trợ nào. Chỉ cần mở thư mục trên các agent như [Antigravity](https://antigravity.google/), [Claude Code](https://claude.com/product/claude-code), [OpenCode](https://opencode.ai/) là bắt đầu dùng được ngay. Một số agent khác mà bạn có thể thử là [Cursor](https://cursor.com/) và [Goose](https://goose-docs.ai/).
 
-- Định dạng đầu vào: PDF, và nên là PDF tiêu chuẩn dưới 50 trang (giới hạn an toàn tối đa **300 trang** và **1.000 hình** cho mỗi tệp PDF; với sách PDF tiêu chuẩn **dày**, nên đặt vào `input\`, nhờ agent **chia sách** thành từng chương vào `book-split\`, rồi dịch **lần lượt từng chương** để bản dịch có chất lượng tốt hơn — xem mục [Chia sách PDF dày thành từng chương](#chia-sách-pdf-dày-thành-từng-chương)). Với PDF scan ứng dụng vẫn dùng bình thường nhưng tốn thời gian hơn khá nhiều (nếu file scan nhiều ảnh chụp lồng bên trong, file tiêu chuẩn thì tách ảnh rất nhanh).
+- Định dạng đầu vào: PDF, và nên là PDF tiêu chuẩn, giới hạn an toàn tối đa **300 trang** và **1.000 hình** cho mỗi tệp PDF. Nếu muốn dịch một chương cụ thể thay vì cả cuốn, bạn hãy [chia nó thành từng chương](#chia-sách-pdf-dày-thành-từng-chương), công cụ có sẵn tính năng này. Với PDF scan ứng dụng vẫn dùng bình thường nhưng tốn thời gian hơn khá nhiều (nếu file scan nhiều ảnh chụp lồng bên trong, file tiêu chuẩn thì tách ảnh rất nhanh).
 - Định dạng đầu ra mặc định: Bản dịch tiếng Việt trả về ở cả 2 định dạng đồng thời là HTML và PDF. Định dạng HTML thường có kết quả hiển thị tốt hơn.
 
 PS: Nếu file PDF của bạn chủ yếu là các file scan, hoặc có các hình phức tạp hơn mà phiên bản này không xử lý được, bạn có thể tham khảo bản Max Luka Loop sử dụng công nghệ tách hình mạnh hơn: https://github.com/kiencang/Max-Luka-Loop (PS: Nó mạnh hơn trên các file scan, nhưng nếu là file PDF tiêu chuẩn, thường phiên bản nhỏ gọn lại tốt hơn đáng kể).
@@ -29,7 +29,7 @@ Dung lượng file: Nếu bạn tải file lên từ khung chat, giới hạn c�
 - Khi làm việc với Antigravity, bạn có thể chọn chế độ **Turbo** (thay vì mặc định Request Review) để tránh phải xác nhận lặp lại các lệnh đóng gói; tuy nhiên **chỉ nên dùng Turbo với tài liệu PDF từ nguồn tin cậy** *(với PDF lạ, nên giữ Request Review để kiểm soát lệnh thực thi)*.
 - Nếu đặt thư mục `luka-loop` bên trong vùng đồng bộ đám mây (OneDrive, Google Drive, Dropbox...), hãy bật tùy chọn giữ tệp ngoại tuyến trên máy (*Always keep on this device* / *Mirror files* / *Available offline*) để `extract_assets.exe` nạp đủ các thư viện đi kèm và tránh lồng đường dẫn quá sâu vượt giới hạn ký tự trên Windows.
 
-PS: Nếu bạn muốn cách dùng đơn giản hơn, không phải cài cắm phần mềm gì nhiều mà có chất lượng tương đương với Gemini, hãy thử SKILL này: [https://github.com/kiencang/skill-luka-loop](https://github.com/kiencang/skill-luka-loop)
+PS: Nếu bạn muốn cách dùng đơn giản hơn, không phải cài cắm phần mềm gì nhiều mà có chất lượng tương đương với Gemini, hãy thử SKILL này: [https://github.com/kiencang/skill-luka-loop](https://github.com/kiencang/skill-luka-loop); Nó thậm chí còn dịch được cả chữ nằm trong hình, đây là tính năng mà công cụ này hiện không có.
 
 ## Dùng với Claude Code
 Ngoài Antigravity, bạn có thể dùng công cụ với **Claude Code** (tab Code trong ứng dụng Claude desktop) trên Windows:
@@ -51,10 +51,6 @@ Với sách PDF **tiêu chuẩn (có lớp văn bản)** dài hàng trăm đến
 
 - Agent tự nhận diện Bookmark điện tử (hoặc tự dò Mục lục in nếu sách không có Bookmark), tự chia nhỏ mọi chương dài trên `100` trang và xuất toàn bộ tệp PDF con vào thư mục riêng `book-split/<tên_sách>/` (giữ nguyên 100% trang, tách riêng phần đầu sách và cuối sách, tự đánh số `_2`, `_3`… nếu chia lại).
 - Việc chia sách đã được tiến hành kiểm tra trên đa dạng các thể loại sách và có mức chính xác cao, tuy nhiên trên một định dạng quá đặc biệt có thể không như ý, bạn nên kiểm tra lại việc chia tách để đảm bảo đúng ý bạn nhất.
-
-**Nên dịch từng chương thay vì cả cuốn.** Kể cả khi sách chưa vượt giới hạn 300 trang, bạn vẫn nên chia rồi dịch lần lượt từng chương, vì:
-- Mỗi lần dịch, agent chỉ phải giữ trong đầu một chương ngắn, nên đọc kỹ hơn, ít bỏ sót câu, bảng biểu và sơ đồ được dựng lại cẩn thận hơn.
-- Mỗi chương xong là có ngay một tệp HTML/PDF để kiểm tra. Nếu một chương chưa ưng ý, chỉ cần dịch lại chương đó, không phải chạy lại cả cuốn.
 
 Quy trình gợi ý:
 1. Đặt sách vào `input/`, nhắn `Chia cuốn ten-sach.pdf trong input`.
