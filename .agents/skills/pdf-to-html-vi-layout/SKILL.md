@@ -33,7 +33,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File 'tools\extract_pdf_asset
   - **Đầu ra `manifest.json` & stdout:** `pdf`, `dpi`, `total_pages`, `scanned_pages[]` (`1`-based), và `figures[]` (`file`, `page`, `source` `"raster"|"vector"|"hybrid"`, `drawings` `int`, `placement` `"figure"|"table_cell"`, `box` `[x0, y0, x1, y1]` chuẩn hóa `0.0–1.0` **cùng hệ tọa độ với `CropFromJson`**, `width_px`, `height_px`, `caption`, `context`). Stdout luôn in `Resolved PDF -> <path>` (dùng khi cần fallback scan) và khối `=== MANIFEST JSON START ===` (nếu `<= -MaxMetaBytes`) hoặc báo `Manifest too large for stdout` để đọc tệp theo từng đoạn.
   - **Fallback PDF scan / cắt hình thủ công (`tools\pdf_fallback_tools.ps1`):** Mặc định bỏ qua; chỉ chạy theo mục **Phụ lục: Fallback PDF Scan** khi `scanned_pages` khác rỗng hoặc PDF chuẩn có ảnh/biểu đồ **phức tạp (Nhóm B)** bị tách sót **hoặc cắt hỏng rõ ràng**.
 
-> **Tài liệu dài (`> 20` trang — Điều phối Subagent):** Nếu Bước 1 báo `total_pages > 20` (tới `300` trang) và môi trường hỗ trợ subagent có đủ quyền đọc/ghi tệp, xem ảnh và chạy lệnh trong cùng workspace, **đọc trọn 1 lần** [si_long_doc.md](./si_long_doc.md) (~84 dòng / ~14 KB) rồi điều phối subagent theo từng khúc (chunks) `<= 15` trang theo đúng quy trình trong tệp đó (không dịch/dựng trực tiếp cả tài liệu trong cùng một phiên). Nếu `total_pages <= 20` hoặc môi trường không hỗ trợ subagent đủ quyền, **không đọc `si_long_doc.md`** — đi tiếp **Bước 2 → Bước 4** bên dưới.
+> **Tài liệu dài (`> 45` trang — Điều phối Subagent):** Nếu Bước 1 báo `total_pages > 45` (tới `300` trang) và môi trường hỗ trợ subagent có đủ quyền đọc/ghi tệp, xem ảnh và chạy lệnh trong cùng workspace, **đọc trọn 1 lần** [si_long_doc.md](./si_long_doc.md) (~84 dòng / ~14 KB) rồi điều phối subagent theo từng khúc (chunks) `<= 35` trang theo đúng quy trình trong tệp đó (không dịch/dựng trực tiếp cả tài liệu trong cùng một phiên). Nếu `total_pages <= 45` hoặc môi trường không hỗ trợ subagent đủ quyền, **không đọc `si_long_doc.md`** — đi tiếp **Bước 2 → Bước 4** bên dưới.
 
 ---
 
@@ -91,10 +91,10 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File 'tools\extract_pdf_asset
 Chạy **trực tiếp lệnh duy nhất** dưới đây (**KHÔNG mở đọc `tools\html_packager.ps1`**) với công tắc **`-PreserveLayout`** để nhúng Base64 (giữ nguyên 100% HTML/CSS do AI tạo, không bơm `reader_shell.html`), chạy Auto-QA bảo toàn thiết kế, xuất song song **`output\<tên_file_gốc>_layout_vi.html`** và **`output\<tên_file_gốc>_layout_vi.pdf`**, và tự động xóa sạch toàn bộ thư mục nháp `work\` (gồm cả `work\translated.md`, `work\glossary.md`, `work\draft.html`, `work\chunks\`):
 
 ```powershell
-# Tài liệu <= 20 trang (luồng trực tiếp):
+# Tài liệu <= 45 trang (luồng trực tiếp):
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File 'tools\html_packager.ps1' -Action EmbedImages -HtmlPath 'work\draft.html' -OutHtmlPath 'output\<tên_file_gốc>_layout_vi.html' -PreserveLayout -AlsoPdf -CleanDir 'work'
 
-# Tài liệu > 20 trang (tự lắp ghép các khúc subagent -> work\draft.html rồi chạy Auto-QA & đóng gói):
+# Tài liệu > 45 trang (tự lắp ghép các khúc subagent -> work\draft.html rồi chạy Auto-QA & đóng gói):
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File 'tools\html_packager.ps1' -Action EmbedImages -HeadPath 'work\theme_head.html' -PlanPath 'work\chunks\plan.json' -OutHtmlPath 'output\<tên_file_gốc>_layout_vi.html' -PreserveLayout -AlsoPdf -CleanDir 'work'
 ```
 

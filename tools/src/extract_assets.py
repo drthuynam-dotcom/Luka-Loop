@@ -308,7 +308,7 @@ _MODES: dict[
         _run_crop_json,
     ),
     "plan-chunks": (
-        "Split manifest.json into balanced page chunks (<= 15 pages) for long-document subagent translation",
+        "Split manifest.json into balanced page chunks (<= 35 pages) for long-document subagent translation",
         _add_plan_chunks_args,
         _run_plan_chunks,
     ),

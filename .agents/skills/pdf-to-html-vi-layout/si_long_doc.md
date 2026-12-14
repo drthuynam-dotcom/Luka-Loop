@@ -1,32 +1,32 @@
 # Hướng dẫn Chế độ Tài liệu Dài — Điều phối Subagent (`pdf-to-html-vi-layout`)
 
-> Tài liệu chuyên trách **dịch PDF dài `> 20` trang (tới `300` trang)** cho skill [`pdf-to-html-vi-layout`](./SKILL.md) trên Windows 10/11. Chỉ đọc trọn 1 lần tệp này sau Bước 1 khi `total_pages > 20` và môi trường hỗ trợ subagent có đủ quyền đọc/ghi tệp, xem ảnh và chạy lệnh PowerShell trong cùng workspace. *(Nếu `total_pages <= 20` hoặc môi trường không hỗ trợ subagent đủ quyền, bỏ qua tệp này và chạy trực tiếp Bước 2 → Bước 4 trong [`SKILL.md`](./SKILL.md).)*
+> Tài liệu chuyên trách **dịch PDF dài `> 45` trang (tới `300` trang)** cho skill [`pdf-to-html-vi-layout`](./SKILL.md) trên Windows 10/11. Chỉ đọc trọn 1 lần tệp này sau Bước 1 khi `total_pages > 45` và môi trường hỗ trợ subagent có đủ quyền đọc/ghi tệp, xem ảnh và chạy lệnh PowerShell trong cùng workspace. *(Nếu `total_pages <= 45` hoặc môi trường không hỗ trợ subagent đủ quyền, bỏ qua tệp này và chạy trực tiếp Bước 2 → Bước 4 trong [`SKILL.md`](./SKILL.md).)*
 
 ---
 
 ## Vai trò Agent chính (Điều phối / Coordinator) & Nguyên tắc chung
 
-Agent chính đóng vai **điều phối (coordinator)** — giữ ngữ cảnh gọn, không tự mở hàng chục ảnh trang gốc hay tự viết toàn bộ bản dịch/HTML; thay vào đó chia tài liệu thành các khúc (chunks) cân bằng `<= 15` trang để mỗi subagent làm việc trong một ngữ cảnh sạch hoàn toàn (fresh context window):
+Agent chính đóng vai **điều phối (coordinator)** — giữ ngữ cảnh gọn, không tự mở hàng chục ảnh trang gốc hay tự viết toàn bộ bản dịch/HTML; thay vào đó chia tài liệu thành các khúc (chunks) cân bằng `<= 35` trang để mỗi subagent làm việc trong một ngữ cảnh sạch hoàn toàn (fresh context window):
 
 - **Viết chỉ thị trung lập, ánh xạ qua bộ chuyển đổi (adapter):** Mỗi môi trường agent (Antigravity, Claude Code, OpenCode…) có cách gọi subagent riêng — xem bảng ánh xạ trong tệp bộ chuyển đổi của môi trường đang chạy (nếu có). Mọi subagent đều phải chạy trong **cùng thư mục workspace** (không dùng workspace/worktree cô lập để cùng đọc/ghi `work\`).
 - **Truyền đường dẫn đầy đủ trong brief:** Trong lời giao việc cho mỗi subagent, ghi rõ đường dẫn gốc workspace `<WORKSPACE>`, đường dẫn PDF thực `<RESOLVED_PDF>` (lấy từ dòng `Resolved PDF -> ...` ở Bước 1, đặc biệt quan trọng khi PDF tải lên khung chat), khoảng trang của khúc, đường dẫn tệp đầu vào/đầu ra và tên tệp bộ chuyển đổi môi trường (nếu đang dùng) để subagent thao tác tệp và chạy lệnh PowerShell đúng chuẩn.
 - **Chạy lệnh PowerShell chuẩn Windows:** Mọi subagent tuân thủ quy tắc cứng **không gọi `python`/`python3`/`pip`**; mọi lệnh công cụ chạy nguyên văn các mẫu lệnh `tools\*.ps1` trong `SKILL.md` và tệp này, mỗi lệnh chạy riêng một lần (không nối `&&`, `;`, `|`).
 - **Luôn tạo subagent MỚI cho mỗi khúc:** Tuyệt đối **không tái sử dụng (do not reuse)** subagent đã chạy xong khúc trước cho khúc sau, để ngữ cảnh mỗi khúc luôn sạch như trang đầu.
 - **Báo cáo ngắn gọn 2–3 dòng:** Yêu cầu mỗi subagent chỉ trả về đường dẫn tệp đã ghi, khoảng trang, trạng thái OK/lỗi — **không** dán nội dung bản dịch hay HTML vào câu trả lời gửi về Agent chính.
-- **Cập nhật tiến độ ngắn gọn cho người dùng (1 dòng kèm bước tiếp theo, không dừng lượt):** Vì thao tác bên trong subagent bị ẩn trên màn hình chính, ở mỗi mốc chuyển pha/khúc (sau `PlanChunks`, sau mỗi khúc dịch `k/K`, sau `CheckChunks`, sau khi chốt Global CSS, sau khi xong các khúc layout và trước khi chạy đóng gói Bước 4), Agent chính xuất **1 dòng tiến độ ngắn bằng tiếng Việt ngay trong cùng lượt gọi công cụ/subagent tiếp theo** (vd: *"Hoàn tất dịch Khúc 1/4 (trang 1–13). Đang dịch Khúc 2/4 (trang 14–26)..."*; *"Đã chốt giao diện chung. Đang dựng bố cục song song Khúc 1–4..."*). **Tuyệt đối không** dừng lượt hay hỏi xác nhận sau dòng tiến độ — luôn gọi ngay bước kế tiếp trong cùng lượt đó.
+- **Cập nhật tiến độ ngắn gọn cho người dùng (1 dòng kèm bước tiếp theo, không dừng lượt):** Vì thao tác bên trong subagent bị ẩn trên màn hình chính, ở mỗi mốc chuyển pha/khúc (sau `PlanChunks`, sau mỗi khúc dịch `k/K`, sau `CheckChunks`, sau khi chốt Global CSS, sau khi xong các khúc layout và trước khi chạy đóng gói Bước 4), Agent chính xuất **1 dòng tiến độ ngắn bằng tiếng Việt ngay trong cùng lượt gọi công cụ/subagent tiếp theo** (vd: *"Hoàn tất dịch Khúc 1/3 (trang 1–30). Đang dịch Khúc 2/3 (trang 31–60)..."*; *"Đã chốt giao diện chung. Đang dựng bố cục song song Khúc 1–3..."*). **Tuyệt đối không** dừng lượt hay hỏi xác nhận sau dòng tiến độ — luôn gọi ngay bước kế tiếp trong cùng lượt đó.
 - **Dự phòng khi 1 khúc lỗi/timeout:** Chỉ chạy lại (hoặc chia đôi) đúng khúc đó, giữ nguyên các khúc đã xong.
 
 ---
 
 ## 1. Lập kế hoạch khúc (`PlanChunks`)
 
-Ngay sau khi Bước 1 (`tools\extract_pdf_assets.ps1`) hoàn tất và báo `total_pages > 20`, tách `manifest.json` thành các khúc cân bằng `<= 15` trang:
+Ngay sau khi Bước 1 (`tools\extract_pdf_assets.ps1`) hoàn tất và báo `total_pages > 45`, tách `manifest.json` thành các khúc cân bằng `<= 35` trang:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File 'tools\pdf_fallback_tools.ps1' -Action PlanChunks -ManifestPath 'work\assets\manifest.json' -OutDir 'work\chunks' -MaxPages 15
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File 'tools\pdf_fallback_tools.ps1' -Action PlanChunks -ManifestPath 'work\assets\manifest.json' -OutDir 'work\chunks' -MaxPages 35
 ```
 
-- **Contract `-Action PlanChunks`:** `-ManifestPath` *(mặc định `work\assets\manifest.json`)*, `-OutDir` *(truyền `'work\chunks'`; nếu bỏ trống hoặc để `'.'` công cụ cũng tự dùng `work\chunks`)*, `-MaxPages <int>` *(`5–50`, mặc định `15`)*. Ghi `work\chunks\plan.json` và `work\chunks\chunk_XX_manifest.json` (chỉ chứa hình/trang scan thuộc đúng khoảng trang của khúc đó) rồi in `Planned <K> chunks for <N> pages ... -> work/chunks/plan.json` cùng bảng tóm tắt các khúc ra stdout.
+- **Contract `-Action PlanChunks`:** `-ManifestPath` *(mặc định `work\assets\manifest.json`)*, `-OutDir` *(truyền `'work\chunks'`; nếu bỏ trống hoặc để `'.'` công cụ cũng tự dùng `work\chunks`)*, `-MaxPages <int>` *(`5–50`, mặc định `35`)*. Ghi `work\chunks\plan.json` và `work\chunks\chunk_XX_manifest.json` (chỉ chứa hình/trang scan thuộc đúng khoảng trang của khúc đó) rồi in `Planned <K> chunks for <N> pages ... -> work/chunks/plan.json` cùng bảng tóm tắt các khúc ra stdout.
 
 ---
 

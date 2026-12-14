@@ -119,6 +119,21 @@ class TestPlanChunks(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "total_pages"):
                 chunk_ops.plan_chunks(bad, repo_root=root)
 
+    def test_plan_chunks_default_max_pages_is_35(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            manifest = _write_manifest(root, total_pages=80)
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                plan = chunk_ops.plan_chunks(manifest, out_dir=root / "work" / "chunks", repo_root=root)
+
+            self.assertEqual(plan["max_pages_per_chunk"], 35)
+            self.assertEqual(
+                [(c["start_page"], c["end_page"]) for c in plan["chunks"]],
+                [(1, 27), (28, 54), (55, 80)],
+            )
+            self.assertIn("Planned 3 chunks for 80 pages (max 35 pages/chunk)", buf.getvalue())
+
 
 class TestCheckMdChunks(unittest.TestCase):
     def _setup_chunks(self, root: Path, total_pages: int = 24) -> Path:

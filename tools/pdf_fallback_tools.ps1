@@ -22,7 +22,7 @@ param(
     [string]$PlanPath = 'work\chunks\plan.json',
     [string]$GlossaryPath = 'work\glossary.md',
     [ValidateRange(5, 50)]
-    [int]$MaxPages = 15
+    [int]$MaxPages = 35
 )
 
 $ErrorActionPreference = 'Stop'

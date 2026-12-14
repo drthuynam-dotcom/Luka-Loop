@@ -1,7 +1,7 @@
 """Long-document chunk planning, Markdown verification, and HTML assembly for subagent workflows.
 
-Used when a PDF has more than 20 pages in `pdf-to-html-vi-layout` so each subagent translates or lays
-out a balanced chunk (default <= 15 pages) inside a fresh context window, then `extract_assets.exe`
+Used when a PDF has more than 45 pages in `pdf-to-html-vi-layout` so each subagent translates or lays
+out a balanced chunk (default <= 35 pages) inside a fresh context window, then `extract_assets.exe`
 validates page completeness and assembles one `work\\draft.html` for `html_packager.ps1`'s Auto-QA,
 Base64 packaging and PDF export pipeline.
 """
@@ -26,7 +26,7 @@ from path_guards import (
     resolve_safe_out_directory,
 )
 
-DEFAULT_MAX_CHUNK_PAGES = 15
+DEFAULT_MAX_CHUNK_PAGES = 35
 MIN_CHUNK_PAGES = 5
 MAX_CHUNK_PAGES = 50
 MAX_TOTAL_PAGES = 300
