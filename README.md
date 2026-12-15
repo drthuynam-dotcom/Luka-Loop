@@ -3,8 +3,9 @@
 
 Công cụ AI Agent tự động dịch tài liệu PDF từ tiếng Anh sang tiếng Việt. Không yêu cầu cài thêm bất cứ phần mềm (ngoài công cụ này và phần mềm desktop Agent mà bạn hay dùng) hỗ trợ nào. Chỉ cần mở thư mục trên các agent như [Antigravity](https://antigravity.google/), [Claude Code](https://claude.com/product/claude-code), [OpenCode](https://opencode.ai/) là bắt đầu dùng được ngay. Một số agent khác mà bạn có thể thử là [Cursor](https://cursor.com/) và [Goose](https://goose-docs.ai/).
 
-- Định dạng đầu vào: PDF, và nên là PDF tiêu chuẩn, giới hạn an toàn tối đa khi dịch liền một mạch là **300 trang** và **1.000 hình** cho mỗi tệp PDF (nghĩa là bạn dịch một cuốn 1000 trang cũng được, nhưng không dịch liền một lèo trong một phiên quá 300 trang được, bạn cần tách ra dịch dần). Nếu muốn dịch một chương cụ thể thay vì cả cuốn, bạn hãy [chia nó thành từng chương](#chia-sách-pdf-dày-thành-từng-chương), công cụ có sẵn tính năng này. Với PDF scan ứng dụng vẫn dùng bình thường nhưng tốn thời gian hơn khá nhiều (nếu file scan nhiều ảnh chụp lồng bên trong, file tiêu chuẩn thì tách ảnh rất nhanh).
-- Định dạng đầu ra mặc định: Bản dịch tiếng Việt trả về ở cả 2 định dạng đồng thời là HTML và PDF. Định dạng HTML thường có kết quả hiển thị tốt hơn.
+- Định dạng đầu vào: PDF, và nên là PDF tiêu chuẩn, giới hạn an toàn tối đa khi dịch liền một mạch là **300 trang** và **1.000 hình** cho mỗi tệp PDF (nghĩa là những cuốn trên 300 trang bạn cần tách nó ra để dịch dần). Nếu muốn dịch một chương cụ thể thay vì cả cuốn, bạn hãy [chia nó thành từng chương](#chia-sách-pdf-dày-thành-từng-chương), công cụ có sẵn tính năng này, bạn có thể đưa cuốn sách lên tới **3000 trang** và yêu cầu tách chương. Với PDF scan ứng dụng vẫn dùng bình thường nhưng tốn thời gian hơn khá nhiều (nếu file scan nhiều ảnh chụp lồng bên trong, file tiêu chuẩn thì tách ảnh rất nhanh).
+- Với những phiên dịch trên 45 trang trong một lượt, mặc định ứng dụng sẽ tách ra thành các khối dịch nhỏ hơn và gọi **subagent** cho từng khối để xử lý, vẫn đảm bảo thuật ngữ thống nhất trọn vẹn trong phiên, kết quả xuất ra của phiên đó là kết quả tổng hợp của các subagent con;
+- Định dạng đầu ra mặc định: Bản dịch tiếng Việt trả về ở cả 2 định dạng đồng thời là **HTML** và PDF. Định dạng HTML thường có kết quả hiển thị tốt hơn.
 
 PS: Nếu file PDF của bạn chủ yếu là các file scan, hoặc có các hình phức tạp hơn mà phiên bản này không xử lý được, bạn có thể tham khảo bản Max Luka Loop sử dụng công nghệ tách hình mạnh hơn: https://github.com/kiencang/Max-Luka-Loop (PS: Nó mạnh hơn trên các file scan, nhưng nếu là file PDF tiêu chuẩn, thường phiên bản nhỏ gọn lại tốt hơn đáng kể).
 
@@ -67,7 +68,7 @@ Công cụ này dùng được với các Agent cung cấp dịch vụ miễn ph
 
 - Với ai dùng API Key sẽ có chi phí đã tiêu mà bên dịch vụ bán cung cấp;
 - Với gói sub (trả tiền hàng tháng, ví dụ 20$/tháng), thường rẻ hơn khá nhiều tính trên trung bình;
-- Ví dụ: Dịch 50 trang bảo toàn định dạng hết khoảng 10-20% ngưỡng 5h, tương đương 2-4% ngưỡng cả tuần với Gemini 4 Hydrogen Medium hoặc Sonnet 5.5 Medium;
+- Ví dụ: Dịch 50 trang bảo toàn định dạng hết khoảng 20-30% ngưỡng 5h, tương đương 4-5% ngưỡng cả tuần với Gemini 4 Hydrogen Medium hoặc Sonnet 5.5 Medium;
 - Dùng các model cao hơn sẽ cho chất lượng bản dịch tốt hơn, cũng như việc bảo toàn định dạng gốc (nếu bạn yêu cầu agent) chính xác hơn;
 - Thường không cần dùng model cao nhất, quy tắc kinh nghiệm là bạn nên chọn model thuộc nhóm gần tốt nhất là đủ cân bằng chi phí & chất lượng;
 
