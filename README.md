@@ -7,7 +7,7 @@ Công cụ AI Agent tự động dịch tài liệu PDF từ tiếng Anh sang ti
 - Với những phiên dịch trên 45 trang trong một lượt, mặc định ứng dụng sẽ tách ra thành các khối dịch nhỏ hơn và gọi **subagent** cho từng khối để xử lý, vẫn đảm bảo thuật ngữ thống nhất trọn vẹn trong phiên, kết quả xuất ra của phiên đó là kết quả tổng hợp của các subagent con;
 - Định dạng đầu ra mặc định: Bản dịch tiếng Việt trả về ở cả 2 định dạng đồng thời là **HTML** và PDF. Định dạng HTML thường có kết quả hiển thị tốt hơn.
 
-PS: Nếu file PDF của bạn chủ yếu là các file scan, hoặc có các hình phức tạp hơn mà phiên bản này không xử lý được, bạn có thể tham khảo bản Max Luka Loop sử dụng công nghệ tách hình mạnh hơn: https://github.com/kiencang/Max-Luka-Loop (PS: Nó mạnh hơn trên các file scan, nhưng nếu là file PDF tiêu chuẩn, thường phiên bản nhỏ gọn lại tốt hơn đáng kể).
+PS: Nếu file PDF của bạn chủ yếu là các file scan, bạn có thể tham khảo bản Max Luka Loop sử dụng công nghệ tách hình phù hợp hơn cho định dạng scan: https://github.com/kiencang/Max-Luka-Loop (PS: Nó mạnh hơn trên các file scan, nhưng nếu là file PDF tiêu chuẩn, thường phiên bản nhỏ gọn lại tốt hơn đáng kể).
 
 ## Hướng dẫn chung
 Rất đơn giản, bạn tải trực tiếp gói dựng sẵn mới nhất tại đây:
