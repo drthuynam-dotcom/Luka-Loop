@@ -2,6 +2,10 @@
 
 Tất cả những thay đổi đáng chú ý của dự án **Luka-Loop** sẽ được ghi lại trong file này.
 
+## [1.1.88] - 2026-12-16
+### Changed
+- **Sàn chiều cao trang trên màn hình ở chế độ giữ thiết kế (`.agents/skills/pdf-to-html-vi-layout/si_layout.md`):** Base CSS thêm biến `--page-min-height` (`800px`, trang `.page-landscape` `600px`) và quy tắc `@media screen { .pdf-page { min-height: var(--page-min-height); } }`, để trang gốc để trắng hoặc chỉ có vài dòng (trang mở chương, trang chuyển phần, mục lục ngắn) không còn co thành một dải mỏng khi xem HTML. Trang đầy nội dung vẫn tự giãn (`height: auto`); khối `@media print` giữ nguyên nên PDF xuất ra không đổi (đã in thử bằng Edge headless: cùng số tờ, cùng nội dung từng tờ; `min-height` nội tuyến Agent tự đặt vẫn được tôn trọng). Mục 2.2 yêu cầu giữ trang gốc để trắng thành một `<section class="pdf-page">` kèm dòng chú thích mờ *(Trang này để trống trong bản gốc.)*, không bỏ trang. Đối chiếu trên 445 trang bản dịch thật (16 tài liệu của Luka-Loop, 4 của skill-luka-loop): chỉ 2 trang thưa đổi chiều cao. Đồng bộ với skill-luka-loop 1.0.39, cn-skill-luka-loop 0.1.6 và Max-Luka-Loop v1.1.26.
+
 ## [1.1.87] - 2026-12-14
 ### Changed
 - **Nâng ngưỡng kích hoạt subagent lên `> 45` trang và cỡ mỗi khúc mặc định lên `<= 35` trang ở chế độ giữ thiết kế (`.agents/skills/pdf-to-html-vi-layout/SKILL.md`, `si_long_doc.md`, `.agents/adapters/*.md`, `tools/src/chunk_ops.py`, `tools/src/extract_assets.py`, `tools/pdf_fallback_tools.ps1`, `README.md`):** tài liệu từ `45` trang trở xuống nay chạy trực tiếp trong một phiên (vẫn ghi nối dần theo lô 5–6 trang khi dịch và 3–4 trang khi dựng bố cục) để giảm chi phí khởi tạo nhiều subagent trên các agent desktop; tài liệu trên `45` trang (tới `300` trang) tự chia thành các khúc cân bằng tối đa `35` trang/khúc (`DEFAULT_MAX_CHUNK_PAGES = 35`, `-MaxPages` mặc định `35`). Logic tách hình và chia sách không đổi.
