@@ -1,6 +1,8 @@
 # Luka-Loop
 ![Bản gốc tiếng Anh (trái) và bản dịch tiếng Việt giữ bố cục (phải)](demo/demo-2.png)
 
+**Lưu ý quan trọng**: Người dùng không nên tải lên nội dung vi phạm bản quyền hoặc các chính sách khác của Google. Xem thêm chính sách của Google tại đây: [https://policies.google.com/terms/generative-ai/use-policy](https://policies.google.com/terms/generative-ai/use-policy)
+
 Công cụ AI Agent tự động dịch tài liệu PDF từ tiếng Anh sang tiếng Việt. Không yêu cầu cài thêm bất cứ phần mềm (ngoài công cụ này và phần mềm desktop Agent mà bạn hay dùng) hỗ trợ nào. Chỉ cần mở thư mục trên các agent như [Antigravity](https://antigravity.google/), [Claude Code](https://claude.com/product/claude-code), [OpenCode](https://opencode.ai/) là bắt đầu dùng được ngay. Một số agent khác mà bạn có thể thử là [Cursor](https://cursor.com/) và [Goose](https://goose-docs.ai/).
 
 - Định dạng đầu vào: PDF, và nên là PDF tiêu chuẩn, giới hạn an toàn tối đa khi dịch liền một mạch là **300 trang** và **1.000 hình** cho mỗi tệp PDF (nghĩa là những cuốn trên 300 trang bạn cần tách nó ra để dịch dần). Nếu muốn dịch một chương cụ thể thay vì cả cuốn, bạn hãy [chia nó thành từng chương](#chia-sách-pdf-dày-thành-từng-chương), công cụ có sẵn tính năng này, bạn có thể đưa cuốn sách lên tới **3000 trang** và yêu cầu tách chương. Với PDF scan ứng dụng vẫn dùng bình thường nhưng tốn thời gian hơn khá nhiều (nếu file scan nhiều ảnh chụp lồng bên trong, file tiêu chuẩn thì tách ảnh rất nhanh).
