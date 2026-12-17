@@ -1,52 +1,100 @@
 # Luka-Loop
+
+Công cụ cho AI Agent trên Windows: dịch tài liệu PDF từ tiếng Anh sang tiếng Việt, xuất bản dịch ở cả hai định dạng HTML và PDF.
+
 ![Bản gốc tiếng Anh (trái) và bản dịch tiếng Việt giữ bố cục (phải)](demo/demo-2.png)
 
-**Lưu ý quan trọng**: Người dùng không nên tải lên nội dung vi phạm bản quyền hoặc các chính sách khác của Google hoặc các Agent tương tự. Xem thêm chính sách của Google tại đây: [https://policies.google.com/terms/generative-ai/use-policy](https://policies.google.com/terms/generative-ai/use-policy)
+> [!TIP]
+> ### ⬇️ Tải Luka-Loop: [luka-loop-win-x64.zip](https://github.com/kiencang/Luka-Loop/releases/latest/download/luka-loop-win-x64.zip)
+> Luôn là bản mới nhất. Nếu mở trang [GitHub Releases](https://github.com/kiencang/Luka-Loop/releases), hãy chọn tệp **`luka-loop-win-x64.zip`** trong mục **Assets**, không tải `Source code (zip)` vì gói mã nguồn thô từ Git không kèm sẵn `extract_assets.exe`.
 
-Công cụ AI Agent tự động dịch tài liệu PDF từ tiếng Anh sang tiếng Việt. Không yêu cầu cài thêm bất cứ phần mềm (ngoài công cụ này và phần mềm desktop Agent mà bạn hay dùng) hỗ trợ nào. Chỉ cần mở thư mục trên các agent như [Antigravity](https://antigravity.google/), [Claude Code](https://claude.com/product/claude-code), [OpenCode](https://opencode.ai/) là bắt đầu dùng được ngay. Một số agent khác mà bạn có thể thử là [Cursor](https://cursor.com/) và [Goose](https://goose-docs.ai/).
+> [!IMPORTANT]
+> Người dùng không nên tải lên nội dung vi phạm bản quyền hoặc các chính sách khác của Google hoặc các Agent tương tự. Xem thêm chính sách của Google tại đây: [https://policies.google.com/terms/generative-ai/use-policy](https://policies.google.com/terms/generative-ai/use-policy)
 
-- Định dạng đầu vào: PDF, và nên là PDF tiêu chuẩn, giới hạn an toàn tối đa khi dịch liền một mạch là **300 trang** và **1.000 hình** cho mỗi tệp PDF (nghĩa là những cuốn trên 300 trang bạn cần tách nó ra để dịch dần). Nếu muốn dịch một chương cụ thể thay vì cả cuốn, bạn hãy [chia nó thành từng chương](#chia-sách-pdf-dày-thành-từng-chương), công cụ có sẵn tính năng này, bạn có thể đưa cuốn sách lên tới **3000 trang** và yêu cầu tách chương. Với PDF scan ứng dụng vẫn dùng bình thường nhưng tốn thời gian hơn khá nhiều (nếu file scan nhiều ảnh chụp lồng bên trong, file tiêu chuẩn thì tách ảnh rất nhanh).
-- Với những phiên dịch trên 45 trang trong một lượt, mặc định ứng dụng sẽ tách ra thành các khối dịch nhỏ hơn và gọi **subagent** cho từng khối để xử lý, vẫn đảm bảo thuật ngữ thống nhất trọn vẹn trong phiên, kết quả xuất ra của phiên đó là kết quả tổng hợp của các subagent con;
-- Định dạng đầu ra mặc định: Bản dịch tiếng Việt trả về ở cả 2 định dạng đồng thời là **HTML** và PDF. Định dạng HTML thường có kết quả hiển thị tốt hơn.
+Công cụ AI Agent tự động dịch tài liệu PDF từ tiếng Anh sang tiếng Việt. Không yêu cầu cài thêm bất cứ phần mềm hỗ trợ nào (ngoài công cụ này và phần mềm desktop Agent mà bạn hay dùng). Chỉ cần mở thư mục trên các agent như [Antigravity](https://antigravity.google/), [Claude Code](https://claude.com/product/claude-code), [OpenCode](https://opencode.ai/) là bắt đầu dùng được ngay. Một số agent khác mà bạn có thể thử là [Cursor](https://cursor.com/) và [Goose](https://goose-docs.ai/).
 
-PS: Nếu file PDF của bạn chủ yếu là các file scan, bạn có thể tham khảo bản Max Luka Loop sử dụng công nghệ tách hình phù hợp hơn cho định dạng scan: https://github.com/kiencang/Max-Luka-Loop (PS: Nó mạnh hơn trên các file scan, nhưng nếu là file PDF tiêu chuẩn, thường phiên bản nhỏ gọn lại tốt hơn đáng kể).
+## Bắt đầu nhanh
+1. **Tải** gói [luka-loop-win-x64.zip](https://github.com/kiencang/Luka-Loop/releases/latest/download/luka-loop-win-x64.zip).
+2. **Giải nén** file zip đó ở bất kỳ thư mục làm việc nào mà bạn muốn, nhớ chọn tùy chọn **`Extract Here`**. Mở thư mục `luka-loop` vừa giải nén, thấy ngay file có tên `AGENTS.md` nghĩa là bạn đã giải nén thành công (nếu thích, bạn có thể đổi tên thư mục `luka-loop` sang tên khác cũng không vấn đề gì).
+3. **Mở thư mục** `luka-loop` trong Agent bạn dùng: [Antigravity](#dùng-với-antigravity), [Claude Code](#dùng-với-claude-code) hoặc [OpenCode](#dùng-với-opencode).
+4. **Tải file PDF lên** (hoặc đặt vào thư mục `input/`) rồi gõ [câu lệnh dịch](#câu-lệnh-cần-biết).
 
-## Hướng dẫn chung
-Rất đơn giản, bạn tải trực tiếp gói dựng sẵn mới nhất tại đây:
+> [!WARNING]
+> Nếu giải nén theo kiểu `Extract to` sẽ tạo thành 2 thư mục lồng nhau và sẽ không dùng được, nên bạn nhớ dùng `Extract Here` nhé!
 
-- **Tải bản mới nhất:** [luka-loop-win-x64.zip](https://github.com/kiencang/Luka-Loop/releases/latest/download/luka-loop-win-x64.zip)
-- *(Nếu mở trang [GitHub Releases](https://github.com/kiencang/Luka-Loop/releases), hãy chọn tệp **`luka-loop-win-x64.zip`** trong mục **Assets** — không tải `Source code (zip)` vì gói mã nguồn thô từ Git không kèm sẵn `extract_assets.exe`).*
+## Câu lệnh cần biết
+Bấm nút sao chép ở góc mỗi khung rồi dán vào khung chat của Agent.
 
-Sau đó giải nén file zip đó ở bất kỳ thư mục làm việc nào mà bạn muốn. Khi giải nén, nhớ chọn tùy chọn `Extract Here`, mở thư mục `luka-loop` vừa giải nén thấy ngay file có tên `AGENTS.md` nghĩa là bạn đã giải nén thành công (nếu thích, bạn có thể đổi tên thư mục `luka-loop` sang tên khác cũng không vấn đề gì). PS: Nếu giải nén theo kiểu `Extract to` sẽ tạo thành 2 thư mục lồng nhau và sẽ không dùng được, nên bạn nhớ dùng `Extract Here` nhé! 
+### Dịch mặc định (bản đọc 1 cột)
+```text
+Dịch sang tiếng Việt.
+```
+Agent sẽ tiến hành dịch và gửi kết quả về ở cả 2 định dạng HTML và PDF. Định dạng HTML thường có kết quả hiển thị tốt hơn.
 
-## Dùng với Antigravity
+### Dịch giữ định dạng gốc
+```text
+Dịch sang tiếng Việt, giữ định dạng.
+```
+Dùng khi muốn bản dịch **giữ sát bố cục/thiết kế gốc** của từng trang của PDF (sách, tạp chí, tài liệu nhiều cột...). Các cách nói tương tự như "bảo toàn thiết kế/layout" hay "giữ bố cục" cũng được Agent hiểu.
+
+> [!NOTE]
+> Cách dịch yêu cầu bố cục giống bản gốc sẽ tiêu tốn token hơn đáng kể, khoảng gần gấp đôi so với kiểu mặc định, vì thế bạn chỉ nên dùng khi cần thiết.
+
+### Chia sách thành từng chương
+```text
+Chia cuốn ten-sach.pdf trong input
+```
+Xem chi tiết ở mục [Chia sách PDF dày thành từng chương](#chia-sách-pdf-dày-thành-từng-chương).
+
+## Giới hạn & định dạng
+
+| | Giới hạn |
+|---|---|
+| Định dạng đầu vào | PDF, nên là PDF tiêu chuẩn |
+| Dịch liền một mạch (giới hạn an toàn) | **300 trang** và **1.000 hình** cho mỗi tệp PDF |
+| Chia sách thành chương | tới **3.000 trang** (PDF tiêu chuẩn có lớp văn bản) |
+| Tự chia cho subagent | phiên dịch trên **45 trang** |
+| Tải file lên từ khung chat Antigravity | **10MB**; file lớn hơn thì đặt vào thư mục `input/` |
+| Định dạng đầu ra | **HTML** và PDF |
+
+- Những cuốn trên 300 trang bạn cần tách ra để dịch dần. Nếu muốn dịch một chương cụ thể thay vì cả cuốn, bạn hãy [chia nó thành từng chương](#chia-sách-pdf-dày-thành-từng-chương), công cụ có sẵn tính năng này.
+- Với PDF scan ứng dụng vẫn dùng bình thường nhưng tốn thời gian hơn khá nhiều (nếu file scan nhiều ảnh chụp lồng bên trong; file tiêu chuẩn thì tách ảnh rất nhanh).
+- Với những phiên dịch trên 45 trang trong một lượt, mặc định ứng dụng sẽ tách ra thành các khối dịch nhỏ hơn và gọi **subagent** cho từng khối để xử lý, vẫn đảm bảo thuật ngữ thống nhất trọn vẹn trong phiên; kết quả xuất ra của phiên đó là kết quả tổng hợp của các subagent con.
+
+## Chọn phiên bản nào?
+
+| Bạn cần… | Nên dùng |
+|---|---|
+| Dịch PDF tiêu chuẩn trên máy, cùng Agent desktop | **Luka-Loop** (bản này) |
+| Chủ yếu dịch PDF scan | [Max-Luka-Loop](https://github.com/kiencang/Max-Luka-Loop): dùng công nghệ tách hình phù hợp hơn cho định dạng scan. Nó mạnh hơn trên các file scan, nhưng nếu là file PDF tiêu chuẩn, thường phiên bản nhỏ gọn (Luka-Loop) lại tốt hơn đáng kể |
+| Cách dùng đơn giản hơn, không phải cài cắm phần mềm gì nhiều, chất lượng tương đương với Gemini | [skill-luka-loop](https://github.com/kiencang/skill-luka-loop): thậm chí còn dịch được cả chữ nằm trong hình, tính năng mà công cụ này hiện không có |
+
+## Dùng với Agent
+
+### Dùng với Antigravity
 Phần khó nhất đã xong! Giờ để dùng công cụ dịch, bạn chỉ việc vào Antigravity, chọn `Workspace > Create Project > Add Folder`, rồi bạn thêm thư mục vừa giải nén xong là OK.
 
-Giờ thì bạn chỉ việc tải file PDF vào khung chat rồi gõ câu lệnh kiểu như `Dịch sang tiếng Việt.` là agent Gemini sẽ tiến hành dịch, và gửi kết quả về ở cả 2 định dạng HTML và PDF. 
-
-Nếu muốn bản dịch **giữ sát bố cục/thiết kế gốc** của từng trang của PDF (sách, tạp chí, tài liệu nhiều cột...), hãy nêu rõ trong yêu cầu (ví dụ: `Dịch sang tiếng Việt, giữ định dạng.`). Lưu ý là với cách dịch yêu cầu bố cục giống bản gốc sẽ tiêu tốn token hơn đáng kể, khoảng gần gấp đôi so với kiểu mặc định, vì thế bạn chỉ nên dùng khi cần thiết.
+Giờ thì bạn chỉ việc tải file PDF vào khung chat rồi gõ câu lệnh kiểu như `Dịch sang tiếng Việt.` là agent Gemini sẽ tiến hành dịch, và gửi kết quả về ở cả 2 định dạng HTML và PDF.
 
 Dung lượng file: Nếu bạn tải file lên từ khung chat, giới hạn của Antigravity là 10MB, trường hợp bạn có file lớn hơn, bạn nên đặt vào thư mục `input` của chương trình này.
 
-**Lưu ý**:
-- Khi làm việc với Antigravity, bạn có thể chọn chế độ **Turbo** (thay vì mặc định Request Review) để tránh phải xác nhận lặp lại các lệnh đóng gói; tuy nhiên **chỉ nên dùng Turbo với tài liệu PDF từ nguồn tin cậy** *(với PDF lạ, nên giữ Request Review để kiểm soát lệnh thực thi)*.
-- Nếu đặt thư mục `luka-loop` bên trong vùng đồng bộ đám mây (OneDrive, Google Drive, Dropbox...), hãy bật tùy chọn giữ tệp ngoại tuyến trên máy (*Always keep on this device* / *Mirror files* / *Available offline*) để `extract_assets.exe` nạp đủ các thư viện đi kèm và tránh lồng đường dẫn quá sâu vượt giới hạn ký tự trên Windows.
+> [!WARNING]
+> - Khi làm việc với Antigravity, bạn có thể chọn chế độ **Turbo** (thay vì mặc định Request Review) để tránh phải xác nhận lặp lại các lệnh đóng gói; tuy nhiên **chỉ nên dùng Turbo với tài liệu PDF từ nguồn tin cậy** *(với PDF lạ, nên giữ Request Review để kiểm soát lệnh thực thi)*.
+> - Nếu đặt thư mục `luka-loop` bên trong vùng đồng bộ đám mây (OneDrive, Google Drive, Dropbox...), hãy bật tùy chọn giữ tệp ngoại tuyến trên máy (*Always keep on this device* / *Mirror files* / *Available offline*) để `extract_assets.exe` nạp đủ các thư viện đi kèm và tránh lồng đường dẫn quá sâu vượt giới hạn ký tự trên Windows.
 
-PS: Nếu bạn muốn cách dùng đơn giản hơn, không phải cài cắm phần mềm gì nhiều mà có chất lượng tương đương với Gemini, hãy thử SKILL này: [https://github.com/kiencang/skill-luka-loop](https://github.com/kiencang/skill-luka-loop); Nó thậm chí còn dịch được cả chữ nằm trong hình, đây là tính năng mà công cụ này hiện không có.
-
-## Dùng với Claude Code
+### Dùng với Claude Code
 Ngoài Antigravity, bạn có thể dùng công cụ với **Claude Code** (tab Code trong ứng dụng Claude desktop) trên Windows:
 
 - Mở thư mục `luka-loop` trong Claude Code. Lần đầu mở, hãy chấp nhận hộp thoại tin cậy thư mục (workspace trust) để các quyền chạy sẵn trong [`.claude/settings.json`](./.claude/settings.json) có hiệu lực.
-- Gõ yêu cầu kèm đường dẫn tệp PDF, ví dụ `Dịch input/bao-cao.pdf sang tiếng Việt.` (hoặc thêm `và bảo toàn thiết kế/layout.`).
+- Gõ yêu cầu kèm đường dẫn tệp PDF, ví dụ `Dịch input/bao-cao.pdf sang tiếng Việt.` (hoặc thêm `giữ định dạng` nếu muốn giữ bố cục gốc).
 - Với PDF trên 10 trang, agent dựng ảnh từng cụm trang bằng `extract_assets.exe` có sẵn (PyMuPDF) để đọc, nên không cần cài thêm chương trình `pdftoppm` (poppler) mà công cụ đọc PDF của Claude Code đòi hỏi khi đọc theo cụm trang.
 - [`.claude/settings.json`](./.claude/settings.json) cho phép Claude Code chạy 4 script công cụ trong `tools\` mà không hỏi lại mỗi lần. Nếu muốn được hỏi trước mỗi lệnh, xóa các dòng trong `permissions.allow`.
 
-## Dùng với OpenCode
+### Dùng với OpenCode
 Bạn cũng có thể mở thư mục `luka-loop` trong **OpenCode** trên Windows để dịch tài liệu:
 
 - **Đặt tệp PDF vào thư mục `input/`:** OpenCode nhúng nội dung tệp đính kèm vào bản ghi phiên trò chuyện, không chép tệp `.pdf` gốc vào dự án. Bộ công cụ tách hình và đóng gói cần tệp thật trên đĩa, nên hãy đặt tệp PDF vào thư mục `input/` của dự án trước khi dịch. (Nếu model đang dùng không có PDF input, tin nhắn có thể kèm đường dẫn tới tệp gốc để agent dùng trực tiếp.)
-- **Ra lệnh dịch:** Gõ yêu cầu kèm tên hoặc đường dẫn tệp, ví dụ `Dịch file input/bao-cao.pdf sang tiếng Việt.` (hoặc thêm `bảo toàn thiết kế/layout` nếu muốn giữ bố cục gốc).
+- **Ra lệnh dịch:** Gõ yêu cầu kèm tên hoặc đường dẫn tệp, ví dụ `Dịch file input/bao-cao.pdf sang tiếng Việt.` (hoặc thêm `giữ định dạng` nếu muốn giữ bố cục gốc).
 - Agent trong OpenCode sẽ tự động nhận diện môi trường, chạy các lệnh qua `pwsh` và nạp bộ chuyển đổi riêng [`.agents/adapters/opencode.md`](./.agents/adapters/opencode.md) mà không cần cấu hình thêm.
 
 ## Chia sách PDF dày thành từng chương
@@ -66,25 +114,35 @@ Quy trình gợi ý:
 - **Trình duyệt (tùy chọn để tự động xuất PDF):** Công cụ dùng Microsoft Edge (ưu tiên) hoặc Google Chrome để xuất tệp PDF. Nếu không có, quy trình vẫn xuất hoàn chỉnh tệp `*_vi.html`.
 
 ## Về chi phí
-Công cụ này dùng được với các Agent cung cấp dịch vụ miễn phí (thường ngưỡng thấp) hoặc API Key (dùng đến đâu trả tiền đến đấy) hoặc gói Sub (trả cố định hàng tháng).
+Công cụ này dùng được với các Agent cung cấp dịch vụ miễn phí (thường ngưỡng thấp) hoặc API Key (dùng đến đâu trả tiền đến đấy) hoặc gói thuê bao (subscription, trả cố định hàng tháng).
 
 - Với ai dùng API Key sẽ có chi phí đã tiêu mà bên dịch vụ bán cung cấp;
-- Với gói sub (trả tiền hàng tháng, ví dụ 20$/tháng), thường rẻ hơn khá nhiều tính trên trung bình;
+- Với gói thuê bao (trả tiền hàng tháng, ví dụ 20$/tháng), thường rẻ hơn khá nhiều tính trên trung bình;
 - Ví dụ: Dịch 50 trang bảo toàn định dạng hết khoảng 20-30% ngưỡng 5h, tương đương 4-5% ngưỡng cả tuần với Gemini 4 Hydrogen Medium hoặc Sonnet 5.5 Medium;
 - Dùng các model cao hơn sẽ cho chất lượng bản dịch tốt hơn, cũng như việc bảo toàn định dạng gốc (nếu bạn yêu cầu agent) chính xác hơn;
 - Thường không cần dùng model cao nhất, quy tắc kinh nghiệm là bạn nên chọn model thuộc nhóm gần tốt nhất là đủ cân bằng chi phí & chất lượng;
 
 ## Lý do tồn tại
-Tôi đã có sản phẩm https://github.com/kiencang/PDF-silaTranslator có chức năng tương đương, nhưng hiện tại chỉ API Key trả phí mới sử dụng được. Mặc dù ngưỡng miễn phí của Antigravity không lớn, nhưng nếu dịch tài liệu nhỏ vẫn được, còn với tài liệu dài, dịch nhiều vẫn cần các tài khoản có phí (nhưng tính trên trung bình, vẫn rẻ hơn khá nhiều so với việc dịch bằng cách mua API Key). 
+Tôi đã có sản phẩm https://github.com/kiencang/PDF-silaTranslator có chức năng tương đương, nhưng hiện tại chỉ API Key trả phí mới sử dụng được. Mặc dù ngưỡng miễn phí của Antigravity không lớn, nhưng nếu dịch tài liệu nhỏ vẫn được, còn với tài liệu dài, dịch nhiều vẫn cần các tài khoản có phí (nhưng tính trên trung bình, vẫn rẻ hơn khá nhiều so với việc dịch bằng cách mua API Key).
 
 Ngoài ra, việc sử dụng các thư viện python chất lượng cao như PyMuPDF giúp công cụ có sự cải tiến tốt hơn trong khả năng tách ảnh, khi bạn thử, bạn sẽ thấy đa số các file PDF nó có khả năng bảo toàn định dạng rất tốt.
 
 ## Tuyên bố từ chối trách nhiệm
 Công cụ này có thể được sử dụng cho mục đích nghiên cứu và học tập cá nhân.
 
+> [!CAUTION]
+> Bản dịch do AI tạo nên có thể có sai sót; với tài liệu y khoa, pháp lý hoặc có số liệu quan trọng, hãy đối chiếu với bản gốc trước khi sử dụng.
+
 `Luka-Loop` cũng như người phát triển nó không đưa ra bất kỳ bảo đảm rõ ràng hay ngụ ý nào, cũng như không tuyên bố rằng công cụ sẽ vận hành hoàn hảo, chính xác hoặc cập nhật. Người phát triển sẽ không chịu trách nhiệm cho bất kỳ tổn thất hay thiệt hại nào phát sinh trực tiếp hoặc gián tiếp liên quan đến hoặc phát sinh từ việc sử dụng công cụ này.
 
-## Cấu trúc dự án
+---
+
+## Dành cho người phát triển
+
+<details>
+<summary><b>Cấu trúc dự án</b></summary>
+<br>
+
 - [`AGENTS.md`](./AGENTS.md) — Quy tắc điều phối dành cho AI Agent trong workspace.
 - [`.agents/skills/pdf-to-html-vi/`](./.agents/skills/pdf-to-html-vi/) — Skill mặc định `pdf-to-html-vi` (giao diện 1 cột) gồm quy trình 4 bước ([`SKILL.md`](./.agents/skills/pdf-to-html-vi/SKILL.md)) và bộ dịch thuật học thuật / dàn trang ([`si_academic_html.md`](./.agents/skills/pdf-to-html-vi/si_academic_html.md)).
 - [`.agents/skills/pdf-to-html-vi-layout/`](./.agents/skills/pdf-to-html-vi-layout/) — Skill tùy chọn `pdf-to-html-vi-layout` (kích hoạt khi yêu cầu bảo toàn thiết kế/layout) gồm quy trình tách pha tiết kiệm token ([`SKILL.md`](./.agents/skills/pdf-to-html-vi-layout/SKILL.md)), bộ quy chuẩn chuyên dịch ([`si_translation.md`](./.agents/skills/pdf-to-html-vi-layout/si_translation.md)), bộ quy chuẩn thiết kế từng trang ([`si_layout.md`](./.agents/skills/pdf-to-html-vi-layout/si_layout.md)) và quy trình điều phối subagent cho tài liệu dài `> 45` trang ([`si_long_doc.md`](./.agents/skills/pdf-to-html-vi-layout/si_long_doc.md)).
@@ -105,7 +163,11 @@ Công cụ này có thể được sử dụng cho mục đích nghiên cứu v�
 - [`demo/`](./demo/) — Bộ tài liệu PDF mẫu do AI tạo để trình diễn và kiểm chứng thủ công với Agent (xem [`demo/README.md`](./demo/README.md)).
 - [`dev/`](./dev/) — Tài liệu và công cụ phát triển nội bộ ([`DEVELOPMENT.md`](./dev/DEVELOPMENT.md), đánh giá DocLayNet, chấm mù A/B và lịch sử chất lượng tách hình [`quality_history.md`](./dev/quality_history.md)).
 
-## Giấy phép & Thành phần Bên thứ ba (License & Third-Party Notices)
+</details>
+
+<details>
+<summary><b>Giấy phép & Thành phần Bên thứ ba (License & Third-Party Notices)</b></summary>
+<br>
 
 - **Mã nguồn gốc của `Luka-Loop`:** Phần kịch bản điều phối Agent, Skill, script PowerShell, lớp vỏ [`tools/reader_shell.html`](./tools/reader_shell.html) và bộ mã nguồn tự viết trong [`tools/src/`](./tools/src/) ([`extract_assets.py`](./tools/src/extract_assets.py), [`figure_detector/`](./tools/src/figure_detector/), [`image_ops.py`](./tools/src/image_ops.py), [`chunk_ops.py`](./tools/src/chunk_ops.py), [`packager.py`](./tools/src/packager.py), [`reader_shell.py`](./tools/src/reader_shell.py), [`html_qa.py`](./tools/src/html_qa.py), [`mathjax_guard.py`](./tools/src/mathjax_guard.py), [`pdf_export.py`](./tools/src/pdf_export.py), [`output_paths.py`](./tools/src/output_paths.py), [`transcript.py`](./tools/src/transcript.py), [`manifest.py`](./tools/src/manifest.py), [`book_splitter/`](./tools/src/book_splitter/), [`path_guards.py`](./tools/src/path_guards.py)) được cấp phép theo **MIT License** — xem chi tiết tại [`LICENSE`](./LICENSE).
 - **Bộ công cụ thực thi dựng sẵn (`tools/extract_assets/`):** Bản đóng gói portable phân phối kèm trong gói phát hành Release (`luka-loop-win-x64.zip`, biên dịch tự động qua GitHub Actions từ [`tools/build_extractor.ps1`](./tools/build_extractor.ps1)) có tích hợp các thành phần phần mềm bên thứ ba và chịu sự điều chỉnh của giấy phép tương ứng từng thành phần:
@@ -116,3 +178,5 @@ Công cụ này có thể được sử dụng cho mục đích nghiên cứu v�
   - **Microsoft Visual C++ Runtime / Universal CRT:** Thuộc bản quyền của Microsoft Corporation.
 
 Vui lòng xem đầy đủ thông báo bản quyền và toàn văn các giấy phép bên thứ ba tại [`THIRD_PARTY_LICENSES.md`](./THIRD_PARTY_LICENSES.md) và thư mục [`licenses/`](./licenses/).
+
+</details>
