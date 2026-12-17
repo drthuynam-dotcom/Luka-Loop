@@ -93,7 +93,7 @@ Ngoài Antigravity, bạn có thể dùng công cụ với **Claude Code** (tab 
 ### Dùng với OpenCode
 Bạn cũng có thể mở thư mục `luka-loop` trong **OpenCode** trên Windows để dịch tài liệu:
 
-- **Đặt tệp PDF vào thư mục `input/`:** OpenCode nhúng nội dung tệp đính kèm vào bản ghi phiên trò chuyện, không chép tệp `.pdf` gốc vào dự án. Bộ công cụ tách hình và đóng gói cần tệp thật trên đĩa, nên hãy đặt tệp PDF vào thư mục `input/` của dự án trước khi dịch. (Nếu model đang dùng không có PDF input, tin nhắn có thể kèm đường dẫn tới tệp gốc để agent dùng trực tiếp.)
+- **Nên đặt tệp PDF vào thư mục `input/`:** Với OpenCode, không phải model nào cũng nhận được tệp PDF gửi qua khung chat. Nếu model bạn đang dùng không nhận, hãy đặt tệp PDF vào thư mục `input/` của dự án rồi ra lệnh dịch. Đặt vào `input/` vẫn là cách chắc chắn nhất, dùng được với mọi model.
 - **Ra lệnh dịch:** Gõ yêu cầu kèm tên hoặc đường dẫn tệp, ví dụ `Dịch file input/bao-cao.pdf sang tiếng Việt.` (hoặc thêm `giữ định dạng` nếu muốn giữ bố cục gốc).
 - Agent trong OpenCode sẽ tự động nhận diện môi trường, chạy các lệnh qua `pwsh` và nạp bộ chuyển đổi riêng [`.agents/adapters/opencode.md`](./.agents/adapters/opencode.md) mà không cần cấu hình thêm.
 
