@@ -2,6 +2,16 @@
 
 Tất cả những thay đổi đáng chú ý của dự án **Luka-Loop** sẽ được ghi lại trong file này.
 
+## [Unreleased]
+### Changed
+- **Brief mẫu gửi nguyên văn cho subagent ở chế độ tài liệu dài (`.agents/skills/pdf-to-html-vi-layout/si_long_doc.md`, `SKILL.md`, `.agents/adapters/claude-code.md`, `.agents/adapters/opencode.md`):** theo hướng của skill-luka-loop 1.0.44. Subagent không đọc `si_long_doc.md`, nên tệp này nay có sẵn một khối *Brief mẫu* cho Subagent Dịch và một cho Subagent Layout; Agent chính gửi nguyên văn, chỉ điền `<WORKSPACE>`, `<RESOLVED_PDF>`, `<XX>`, `<PREV_XX>`, `<ADAPTER_FILE>`, thay vì tự tóm tắt quy tắc. Cả hai brief cấm mở tệp PDF gốc bằng công cụ đọc tệp: đường dẫn PDF chỉ là tham số `-PdfPath` của `RenderPages`, nên agent đọc được PDF trực tiếp (Antigravity, OpenCode) không nạp cả cuốn vào ngữ cảnh của từng subagent; `opencode.md` thêm ngoại lệ tương ứng.
+  - **Luôn nhìn tới 1 trang:** mọi khúc trừ khúc cuối luôn xem thêm trang `end_page + 1` (chỉ đọc, không dịch), thay vì tự đoán trang cuối khúc có dừng giữa câu hay không.
+  - **Khúc sau tự nhìn lùi:** khúc sau đọc khối trang cuối trong bản dịch của khúc trước; nếu khối đó kết thúc bằng `<!-- cont -->` thì tự dịch nốt câu. Bỏ "mảnh câu nối" gửi qua báo cáo, nên Agent chính không còn chuyển nội dung giữa các khúc.
+  - **Làm tiếp khi bị gián đoạn và sửa lỗi đúng chỗ:** còn `plan.json` thì không chạy lại Bước 1 hay `PlanChunks`, chỉ giao lại khúc mà `CheckChunks` báo thiếu (hoặc chia đôi một khúc lỗi). Lỗi Auto-QA ở chế độ khúc sửa trong `chunk_XX_sections.html` hoặc `theme_head.html`, không sửa `work\draft.html` vì tệp này được lắp ghép lại mỗi lần chạy.
+  - `claude-code.md`: lời giao việc của `Agent` là đúng brief mẫu; mục 5 ghi rõ chỉ dành cho Agent chính.
+### Added
+- **Tệp PDF thử cho luồng tài liệu dài (`dev/samples/long-doc-flow-test.pdf`):** báo cáo hư cấu 50 trang lấy từ skill-luka-loop.
+
 ## [1.1.90] - 2026-12-17
 ### Changed
 - **Vẽ sơ đồ Nhóm A bằng một SVG nội tuyến (`.agents/skills/pdf-to-html-vi-layout/si_layout.md`):** cho phép dựng lại sơ đồ Nhóm A (lưu đồ, cây quyết định, sơ đồ tổ chức, chu trình, làn xử lý, sơ đồ kiến trúc…) bằng **một** `<svg>` nội tuyến thay cho ô CSS Grid kèm lớp SVG phủ, nhất là khi sơ đồ có đường gấp khúc, vòng lặp, rẽ nhánh hay hợp nhánh. `viewBox` rộng xấp xỉ bề rộng thật của khung chứa (khoảng `680` khi chiếm cả bề ngang trang, `880` với `.page-wide`, `330` trong một cột của bố cục 2 cột) để 1 đơn vị ≈ 1px; chữ từ `13` đơn vị trở lên, tự ngắt dòng và nới ô cho vừa; mọi quy tắc về đường nối và nhãn vẫn áp dụng. Chỉ dành cho sơ đồ Nhóm A: biểu đồ dữ liệu, hình kỹ thuật và ảnh chụp (Nhóm B) vẫn giữ `<img>`, không vẽ lại. Thử trên tài liệu mẫu 10 trang (11 sơ đồ, 4 hình dữ liệu) với Sonnet 5.5: cả 11 sơ đồ dựng lại đủ ô, đủ đường nối và đúng chiều, 4 hình dữ liệu giữ ảnh. Đồng bộ với skill-luka-loop 1.0.41, cn-skill-luka-loop 0.1.9 và Max-Luka-Loop v1.1.28.
