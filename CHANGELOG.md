@@ -2,6 +2,10 @@
 
 Tất cả những thay đổi đáng chú ý của dự án **Luka-Loop** sẽ được ghi lại trong file này.
 
+## [Unreleased]
+### Changed
+- **Subagent Layout xem đủ ảnh trang của khúc và ghi từng cụm (`.agents/skills/pdf-to-html-vi-layout/si_long_doc.md`):** bước 3–4 của brief mẫu Subagent Layout nay ghi rõ khoảng trang là `start_page`–`end_page` của manifest khúc, phải mở ảnh của từng trang trong cụm (kể cả trang trông giống trang trước), không mở ảnh trang ngoài khúc, và mỗi lần ghi đúng một cụm 3–4 trang. Hai lần dịch thử 50 trang bằng Sonnet 5.5 cho thấy subagent Layout bỏ xem nhiều trang chữ giống nhau và gộp cả khúc vào một lần ghi.
+
 ## [1.1.91] - 2026-12-18
 ### Changed
 - **Brief mẫu gửi nguyên văn cho subagent ở chế độ tài liệu dài (`.agents/skills/pdf-to-html-vi-layout/si_long_doc.md`, `SKILL.md`, `.agents/adapters/claude-code.md`, `.agents/adapters/opencode.md`):** theo hướng của skill-luka-loop 1.0.44. Subagent không đọc `si_long_doc.md`, nên tệp này nay có sẵn một khối *Brief mẫu* cho Subagent Dịch và một cho Subagent Layout; Agent chính gửi nguyên văn, chỉ điền `<WORKSPACE>`, `<RESOLVED_PDF>`, `<XX>`, `<PREV_MD>`, `<ADAPTER_FILE>`, thay vì tự tóm tắt quy tắc. Cả hai brief cấm mở tệp PDF gốc bằng công cụ đọc tệp: đường dẫn PDF chỉ là tham số `-PdfPath` của `RenderPages`, nên agent đọc được PDF trực tiếp (Antigravity, OpenCode) không nạp cả cuốn vào ngữ cảnh của từng subagent; `opencode.md` thêm ngoại lệ tương ứng.
