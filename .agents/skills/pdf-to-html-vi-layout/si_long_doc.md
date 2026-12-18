@@ -12,7 +12,7 @@ Agent chính đóng vai **điều phối (coordinator)** — giữ ngữ cảnh 
 - **Gửi brief mẫu nguyên văn:** Subagent **không** đọc tệp này, nên quy tắc chỉ tới được subagent qua lời giao việc (brief). Với mỗi subagent, gửi **nguyên văn** khối *Brief mẫu* của mục tương ứng (Mục 2 cho Subagent Dịch, Mục 3b cho Subagent Layout), chỉ thay các chỗ `<...>` — **không tóm tắt, không bỏ dòng, không diễn đạt lại**. Các giá trị cần điền:
   - `<WORKSPACE>`: đường dẫn tuyệt đối thư mục gốc dự án.
   - `<RESOLVED_PDF>`: đường dẫn PDF thực lấy từ dòng `Resolved PDF -> ...` ở Bước 1 (đặc biệt quan trọng khi PDF tải lên khung chat).
-  - `<XX>`: số thứ tự khúc 2 chữ số (`01`, `02`…); `<PREV_XX>`: số khúc ngay trước (ghi `không có` ở khúc đầu).
+  - `<XX>`: số thứ tự khúc 2 chữ số (`01`, `02`…); `<PREV_MD>`: đường dẫn bản dịch của khúc ngay trước (vd `work\chunks\chunk_01.md`), ghi `không có` ở khúc đầu.
   - `<ADAPTER_FILE>`: đường dẫn tệp bộ chuyển đổi của môi trường đang chạy (vd `.agents\adapters\claude-code.md`), hoặc `không có`.
 - **Chạy lệnh PowerShell chuẩn Windows:** Mọi subagent tuân thủ quy tắc cứng **không gọi `python`/`python3`/`pip`**; mọi lệnh công cụ chạy nguyên văn các mẫu lệnh `tools\*.ps1` trong brief, mỗi lệnh chạy riêng một lần (không nối `&&`, `;`, `|`).
 - **Luôn tạo subagent MỚI cho mỗi khúc:** Tuyệt đối **không tái sử dụng (do not reuse)** subagent đã chạy xong khúc trước cho khúc sau, để ngữ cảnh mỗi khúc luôn sạch như trang đầu.
@@ -39,7 +39,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File 'tools\pdf_fallback_tool
 ## 2. Pha Dịch (tuần tự từng khúc — sequential chunks — để nối thông `work\glossary.md`)
 
 - Giao từng khúc `chunk_01` → `chunk_02` → … **tuần tự (sequentially)** (khúc trước hoàn tất mới tạo subagent mới cho khúc sau) để nối thông (append cumulatively) `work\glossary.md` và để khúc sau đọc được bản dịch của khúc trước.
-- **Brief mẫu — Subagent Dịch** (gửi nguyên văn, thay `<WORKSPACE>`, `<RESOLVED_PDF>`, `<XX>`, `<PREV_XX>`, `<ADAPTER_FILE>`):
+- **Brief mẫu — Subagent Dịch** (gửi nguyên văn, thay `<WORKSPACE>`, `<RESOLVED_PDF>`, `<XX>`, `<PREV_MD>`, `<ADAPTER_FILE>`):
 
 ```text
 Bạn là Subagent Dịch cho khúc chunk_<XX> của một tài liệu PDF dài, làm việc trong ngữ cảnh sạch. Thư mục dự án: <WORKSPACE> (mọi đường dẫn tương đối bên dưới tính từ đây). Tệp bộ chuyển đổi môi trường: <ADAPTER_FILE> — nếu có, đọc trọn tệp đó trước để dùng đúng công cụ đọc/ghi tệp và chạy lệnh.
@@ -49,8 +49,8 @@ Quy tắc cứng: không gọi python/python3/pip; mỗi lệnh `tools\*.ps1` ch
 2. Trang nhìn tới: nếu `chunk_index` < `chunk_count`, trang `end_page + 1` là trang nhìn tới — LUÔN xem trang này cùng các trang của khúc, CHỈ đọc để hiểu ngữ cảnh và nối câu (bước 5), KHÔNG dịch, KHÔNG ghi `<!-- p:<end_page + 1> -->`. Khúc cuối không có trang nhìn tới.
 3. Hình: mở xem từng ảnh `work\assets\<file>` trong `figures` của manifest khúc (cắt bổ sung nếu cần ở bước 5).
 4. Thuật ngữ và nhìn lùi (không dịch trùng trang nào):
-   - Khúc trước: chunk_<PREV_XX>. Nếu là `không có` (khúc đầu): tạo `work\glossary.md` theo Mục 3 của si_translation.md.
-   - Nếu có khúc trước: đọc `work\glossary.md` (chỉ ghi nối thuật ngữ mới, không sửa mục cũ), và đọc đúng khối trang cuối `<!-- p:<start_page - 1> --> ... <!-- /p:<start_page - 1> -->` của `work\chunks\chunk_<PREV_XX>.md` (tìm số dòng của thẻ mở rồi chỉ đọc đoạn đó, không đọc cả tệp) để giữ liền mạch văn phong, đại từ, thuật ngữ, mục và bảng đang dở. Nếu mảnh câu cuối của khối đó đi kèm `<!-- cont -->` (câu vắt sang trang `start_page`): trang `start_page` mở đầu (ngay sau [HEADER]...[/HEADER] nếu có) bằng `<!-- cont -->` rồi dịch phần còn lại của câu gốc sao cho nối liền đúng ngữ pháp với mảnh đầu đã có; nếu khối đó kết thúc trọn câu thì không thêm `<!-- cont -->` và không dịch lặp phần đã có. Không sửa tệp của khúc trước.
+   - Bản dịch của khúc trước: <PREV_MD>. Nếu là `không có` (khúc đầu): tạo `work\glossary.md` theo Mục 3 của si_translation.md.
+   - Nếu có khúc trước: đọc `work\glossary.md` (chỉ ghi nối thuật ngữ mới, không sửa mục cũ), và đọc đúng khối trang cuối `<!-- p:<start_page - 1> --> ... <!-- /p:<start_page - 1> -->` của tệp bản dịch khúc trước nêu trên (tìm số dòng của thẻ mở rồi chỉ đọc đoạn đó, không đọc cả tệp) để giữ liền mạch văn phong, đại từ, thuật ngữ, mục và bảng đang dở. Nếu mảnh câu cuối của khối đó đi kèm `<!-- cont -->` (câu vắt sang trang `start_page`): trang `start_page` mở đầu (ngay sau [HEADER]...[/HEADER] nếu có) bằng `<!-- cont -->` rồi dịch phần còn lại của câu gốc sao cho nối liền đúng ngữ pháp với mảnh đầu đã có; nếu khối đó kết thúc trọn câu thì không thêm `<!-- cont -->` và không dịch lặp phần đã có. Không sửa tệp của khúc trước.
 5. Dịch theo từng cụm 5–6 trang, từ `start_page` đến `end_page` (cụm cuối gồm cả trang nhìn tới nếu có):
    - Ảnh trang chưa có trong `work\pages\` thì render cả cụm 1 lần: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File 'tools\pdf_fallback_tools.ps1' -Action RenderPages -PdfPath '<RESOLVED_PDF>' -OutDir 'work\pages' -Pages '<p1>-<p2>'`. Không render lại trang đã có; giữ nguyên ảnh `work\pages\` để Pha Layout dùng lại.
    - Mở xem song song các ảnh trang của cụm, đối chiếu và dịch cụm đó.
@@ -73,7 +73,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File 'tools\pdf_fallback_tool
 ## 3. Pha Dựng Layout (chốt khung 1 lần → chạy song song cuốn chiếu / rolling concurrency pool)
 
 ### 3a. Chốt Global CSS (`work\theme_head.html`)
-- Đọc trọn 1 lần [si_layout.md](./si_layout.md), rồi mở xem toàn bộ các ảnh trang mẫu tiêu biểu (representative sample pages) do `CheckChunks` liệt kê ở dòng `Sample pages for Global CSS` (tối thiểu `10` trang rải đều từ đầu, giữa đến cuối toàn bộ tài liệu gồm trang đầu, thân bài, bảng, hình/sơ đồ, callout, công thức/chú thích và phần cuối; mở song song `1–2` lượt, `5` ảnh/lượt; tự chạy một lệnh `RenderPages` với `-Pages 'p1,p2,...'` cho các trang chưa có trong `work\pages\`).
+- Đọc trọn 1 lần [si_layout.md](./si_layout.md), rồi mở xem **đủ tất cả** các ảnh trang mẫu tiêu biểu (representative sample pages) do `CheckChunks` liệt kê ở dòng `Sample pages for Global CSS` — không bỏ trang nào, kể cả trang trông giống nhau (tối thiểu `10` trang rải đều từ đầu, giữa đến cuối toàn bộ tài liệu gồm trang đầu, thân bài, bảng, hình/sơ đồ, callout, công thức/chú thích và phần cuối; mở song song `5` ảnh mỗi lượt, đủ số lượt cho hết danh sách — vd `10` trang là `2` lượt; tự chạy một lệnh `RenderPages` với `-Pages 'p1,p2,...'` cho các trang chưa có trong `work\pages\`).
 - Ghi **1 tệp duy nhất** `work\theme_head.html` chứa trọn `<!DOCTYPE html>` đến hết `</head>`:
   - Global CSS chuẩn Mục 2 của [si_layout.md](./si_layout.md) (font `'Inter'` + fallback `'Segoe UI'`, `html { font-size: 18px; }`, `--page-width` và `--page-pad-x` chọn theo bố cục thân bài chính, bảng biến màu `--doc-*`, và hệ thống class dùng chung — shared design tokens & classes — cho toàn tài liệu). Với các class đặc thù định nghĩa thêm (hộp ví dụ, nhãn chương, kiểu bảng…), ghi kèm 1 dòng comment CSS ngắn (`/* ... */`) ngay trên class để mọi Subagent Layout ở Mục 3b dùng đồng bộ.
   - Nhúng đúng 1 thẻ `<script id="MathJax-script" ...>` bản `3.2.2` nếu `CheckChunks` báo `Has LaTeX: yes`.
