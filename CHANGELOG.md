@@ -2,7 +2,7 @@
 
 Tất cả những thay đổi đáng chú ý của dự án **Luka-Loop** sẽ được ghi lại trong file này.
 
-## [Unreleased]
+## [1.1.92] - 2026-12-18
 ### Changed
 - **Subagent Layout xem đủ ảnh trang của khúc và ghi từng cụm (`.agents/skills/pdf-to-html-vi-layout/si_long_doc.md`):** bước 3–4 của brief mẫu Subagent Layout nay ghi rõ khoảng trang là `start_page`–`end_page` của manifest khúc, phải mở ảnh của từng trang trong cụm (kể cả trang trông giống trang trước), không mở ảnh trang ngoài khúc, và mỗi lần ghi đúng một cụm 3–4 trang. Hai lần dịch thử 50 trang bằng Sonnet 5.5 cho thấy subagent Layout bỏ xem nhiều trang chữ giống nhau và gộp cả khúc vào một lần ghi.
 
