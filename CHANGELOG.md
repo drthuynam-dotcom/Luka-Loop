@@ -2,6 +2,13 @@
 
 Tất cả những thay đổi đáng chú ý của dự án **Luka-Loop** sẽ được ghi lại trong file này.
 
+## [1.1.94] - 2026-12-21
+### Security
+- **Tăng cường phân tích thẻ HTML khi gắn CSP, khung đọc, lớp chắn MathJax và in PDF đúng khổ (`tools/src/reader_shell.py`, `mathjax_guard.py`, `pdf_export.py`, `chunk_ops.py`):** thay mẫu `[^>]*` bằng bộ khớp thuộc tính nhận biết ngoặc kép/đơn (`_TAG_ATTRS` / `_TAG_ATTRS_LAZY`), ngăn dấu `>` bên trong giá trị thuộc tính của `<head>`, `<body>`, `<style>`, `<script>`, `<meta>` hoặc `<section>` làm rơi thẻ CSP, hỏng chèn thanh công cụ hoặc bỏ sót bước tắt `@media print`.
+- **Chặn tài nguyên ngoài qua thuộc tính trình bày của SVG (`tools/src/html_qa.py`):** quét thêm 10 thuộc tính `fill`, `stroke`, `filter`, `clip-path`, `mask`, `marker`, `marker-start`, `marker-mid`, `marker-end`, `cursor` với `allow_remote_fonts=False`, chặn mọi `url(...)` trỏ ra ngoài (kể cả qua chuỗi thoát CSS) trong khi vẫn cho phép tham chiếu nội bộ `#id` và ảnh raster `data:image/*`.
+- **Chặn symlink/junction ở đầu vào và giới hạn `-SpecJson` (`tools/src/extract_assets.py`, `figure_detector/extract.py`, `image_ops.py`, `packager.py`, `pdf_export.py`):** kiểm tra `is_reparse_point` trước khi mở tệp PDF, HTML và tệp đặc tả cắt ảnh; bổ sung giới hạn đuôi `.json`, dung lượng tối đa `10 MB` (`MAX_CROP_SPEC_BYTES`) và số mục tối đa (`MAX_CROP_ITEMS`) cho `crop_from_json`.
+- **Tuyến tính hóa regex và thoát dấu nháy đơn PowerShell trong brief subagent (`tools/src/chunk_ops.py`, `.agents/skills/pdf-to-html-vi-layout/si_long_doc.md`):** loại bỏ nguy cơ quay lui bậc hai `O(N²)` ở `_MD_TABLE_SEP_RX` và nhắc nhân đôi dấu `'` thành `''` khi điền `<WORKSPACE>` / `<RESOLVED_PDF>` vào cặp `'...'` của lệnh PowerShell trong brief mẫu. Đồng bộ với `skill-luka-loop` 1.0.47, `cn-skill-luka-loop` 0.2.5 và `Max-Luka-Loop` v1.1.31.
+
 ## [1.1.93] - 2026-12-20
 ### Changed
 - **Giữ thống nhất tiêu đề lặp đầu/cuối trang (`[HEADER]`/`[FOOTER]`) qua `work\glossary.md` (`.agents/skills/pdf-to-html-vi-layout/si_translation.md`, `si_long_doc.md`):** bổ sung nhóm `(5)` vào mục *Bắt buộc ghi* (cùng ý thứ 4 trong *Quy tắc Vàng*) của bảng thuật ngữ lũy tiến cho `[HEADER]`/`[FOOTER]` lặp qua nhiều trang (tên sách/tạp chí, tên chương, kiểu ghi số trang; chỉ ghi phần lặp/mẫu chung, không ghi từng số trang; đổi header khi sang chương mới thì ghi nối thêm dòng mới) và nhắc rõ trong brief mẫu Subagent Dịch. Đồng bộ với `skill-luka-loop` 1.0.46, `cn-skill-luka-loop` 0.2.4 và `Max-Luka-Loop` v1.1.30.
