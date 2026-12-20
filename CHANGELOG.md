@@ -2,6 +2,10 @@
 
 Tất cả những thay đổi đáng chú ý của dự án **Luka-Loop** sẽ được ghi lại trong file này.
 
+## [1.1.93] - 2026-12-20
+### Changed
+- **Giữ thống nhất tiêu đề lặp đầu/cuối trang (`[HEADER]`/`[FOOTER]`) qua `work\glossary.md` (`.agents/skills/pdf-to-html-vi-layout/si_translation.md`, `si_long_doc.md`):** bổ sung nhóm `(5)` vào mục *Bắt buộc ghi* (cùng ý thứ 4 trong *Quy tắc Vàng*) của bảng thuật ngữ lũy tiến cho `[HEADER]`/`[FOOTER]` lặp qua nhiều trang (tên sách/tạp chí, tên chương, kiểu ghi số trang; chỉ ghi phần lặp/mẫu chung, không ghi từng số trang; đổi header khi sang chương mới thì ghi nối thêm dòng mới) và nhắc rõ trong brief mẫu Subagent Dịch. Đồng bộ với `skill-luka-loop` 1.0.46, `cn-skill-luka-loop` 0.2.4 và `Max-Luka-Loop` v1.1.30.
+
 ## [1.1.92] - 2026-12-18
 ### Changed
 - **Subagent Layout xem đủ ảnh trang của khúc và ghi từng cụm (`.agents/skills/pdf-to-html-vi-layout/si_long_doc.md`):** bước 3–4 của brief mẫu Subagent Layout nay ghi rõ khoảng trang là `start_page`–`end_page` của manifest khúc, phải mở ảnh của từng trang trong cụm (kể cả trang trông giống trang trước), không mở ảnh trang ngoài khúc, và mỗi lần ghi đúng một cụm 3–4 trang. Hai lần dịch thử 50 trang bằng Sonnet 5.5 cho thấy subagent Layout bỏ xem nhiều trang chữ giống nhau và gộp cả khúc vào một lần ghi.
