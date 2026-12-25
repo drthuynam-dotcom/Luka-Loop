@@ -275,6 +275,11 @@ h1, h2, h3, h4, h5, h6 { break-after: avoid; page-break-after: avoid; line-heigh
    - Hình **không có chú thích**: vẫn thêm `<figcaption>` chỉ chứa dòng `fig-labels`, nằm ngay dưới ảnh (không bịa số hình hay chú thích).
    - **Không dịch:** số, đơn vị, ký hiệu biến/công thức, chữ đánh dấu hình con (*(a)*, *(b)*), tên riêng/thương hiệu/mã hiệu, chữ đã là tiếng Việt. Nhãn lặp lại chỉ ghi 1 lần. Không còn nhãn nào cần dịch → không thêm dòng `fig-labels`.
    - Ảnh nhiều nhãn: giữ thứ tự đọc trên hình (trái → phải, trên → dưới); hình ghép nhiều hình con có thể ghi theo từng hình con (`(a) Input → Đầu vào; (b) …`).
+### 4.3b Chế độ Dịch Nhãn Trực tiếp trên Ảnh (Opt-in cho Tài liệu Y khoa)
+- Mặc định giữ nguyên hành vi Mục 4.3 ý 5 (chỉ ghi `fig-labels`). Chỉ thay thế ảnh PNG khi người dùng bật cờ `translate_image_labels=true`.
+- Chỉ áp dụng cho nhãn rời/chú thích ngoài vùng giải phẫu (tiêu đề trục, chú giải, hộp nhãn). Bỏ qua nếu `bbox` chạm vào mô/tổn thương, đường cong tín hiệu hoặc số liệu nhạy cảm.
+- Không dùng diffusion img2img/redraw toàn khung vì có thể làm sai lệch cấu trúc y khoa; chỉ xóa vùng chữ + đặt lại text Việt đúng font/màu nền.
+- Luôn giữ bản gốc trong `work/assets_orig/` để kiểm tra đối chiếu trước khi `html_packager.ps1` đóng gói.
 
 ### 4.4 Công thức Toán học (MathJax + LaTeX)
 - **Khi tài liệu có biểu thức/công thức toán học:**
