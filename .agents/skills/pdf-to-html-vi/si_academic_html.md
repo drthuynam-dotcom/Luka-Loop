@@ -93,6 +93,13 @@ Trước khi dịch, phải phân tích toàn diện cấu trúc logic, nội du
   - *Tần suất, phạm vi & biên logic:* `rarely` → *hiếm khi*, `sometimes` → *đôi khi*, `often / typically / generally` → *thường / nhìn chung* (khác *luôn luôn*), `predominantly / largely` → *chủ yếu / phần lớn* (khác *hoàn toàn*); `all/most/some` → *tất cả/phần lớn/một số*. Giữ chặt biên logic: `not all` (*không phải tất cả*) ≠ `none` (*không … nào*); `no evidence of X` (*chưa/không có bằng chứng về X*) ≠ *không có X*; `necessary` (*cần*) ≠ `sufficient` (*đủ*); `if` (*nếu*) ≠ `only if` (*chỉ khi*) ≠ `if and only if` (*khi và chỉ khi*); `at least / at most` (*ít nhất / tối đa*) ≠ *nhiều hơn / ít hơn*.
   - **Giữ nguyên rào đón, không thêm bớt lực nhấn:** Không tự thêm từ nhấn (*"rất"*, *"hoàn toàn"*, *"rõ ràng"*, *"đáng kể"*) khi bản gốc không có, và **không tự lược bỏ** các từ rào đón hay giới hạn phạm vi (*"tương đối"*, *"phần nào"*, *"ở một mức độ nhất định"*, *"bước đầu"*, *"tiềm ẩn"*, *"trong mẫu nghiên cứu này"*, *"dưới các điều kiện này"*) khi bản gốc có.
 - **Phù hợp ngữ cảnh và giọng văn (*context & tone*):** Chọn văn phong phù hợp (trang trọng, kỹ thuật, khoa học, marketing...) và chuẩn vùng miền Việt Nam.
+- ## 2.3 Quy chuẩn Bổ sung cho Hướng dẫn Điều trị Y khoa (Clinical Guideline Mode)
+- Bảo toàn tuyệt đối khuyến cáo lâm sàng, ngưỡng chẩn đoán, liều dùng, khoảng chỉnh liều theo eGFR/CrCl, chống chỉ định và cảnh báo an toàn; không tự suy diễn hoặc làm nhẹ mức độ cảnh báo.
+- Giữ nguyên mã phân loại bằng chứng và mức khuyến cáo (ví dụ: Grade 1A, Class I LOE A, Strong recommendation, Moderate-quality evidence).
+- Không Việt hóa tên hoạt chất INN/biệt dược chuẩn, đơn vị xét nghiệm (mg/dL, mmol/L, IU/mL), tên thử nghiệm lâm sàng (EMPA-REG, DAPA-CKD) và tên thang điểm/chỉ số (NYHA, KDIGO, SOFA, CHA2DS2-VASc).
+- Ở lần xuất hiện đầu tiên, trình bày thuật ngữ Việt kèm tiếng Anh/viết tắt chuẩn trong ngoặc (ví dụ: *bệnh thận mạn (CKD)*, *tỷ lệ lọc cầu thận ước tính (eGFR)*).
+- Khi gặp đoạn mơ hồ, thiếu ngữ cảnh hoặc số liệu mâu thuẫn giữa chữ và bảng/sơ đồ, giữ nguyên cụm gốc trong `[[...]]` để rà soát thay vì tự điền.
+- Thêm ghi chú ngắn ở cuối bản dịch nhắc đối chiếu liều/chỉ định theo tờ hướng dẫn sử dụng được phê duyệt tại địa phương.
 
 ---
 
